@@ -83,14 +83,27 @@
 #aw .aw-snow i{position:absolute;top:-12px;color:#fff;opacity:.85;animation:awfall linear infinite;text-shadow:0 0 4px rgba(255,255,255,.7)}
 @keyframes awfall{to{transform:translate3d(var(--dx,20px),110vh,0) rotate(360deg)}}
 #aw .aw-wheel,#aw .aw-form,#aw .aw-brand,#aw h1,#aw .aw-sub,#aw .aw-eyebrow,#aw .aw-note{position:relative;z-index:2}
+
+/* отступы и шрифты v2 */
+#aw{padding:46px 22px 44px}
+#aw .aw-brand{margin-bottom:6px}
+#aw .aw-eyebrow{margin:14px 0 4px;letter-spacing:.24em;font-size:12.5px}
+#aw h1{font-size:40px;line-height:1.08;margin:12px 0 14px;text-wrap:balance}
+#aw .aw-sub{font-size:16px;line-height:1.5;max-width:300px;margin:0 0 22px;text-wrap:balance}
+#aw .aw-wheel{margin:26px auto 30px}
+#aw .aw-form{max-width:330px}
+#aw label{margin:0 0 8px 4px;font-size:14px}
+#aw input[type=tel]{margin:0 0 16px}
+#aw .aw-note{font-size:13px;line-height:1.5;max-width:300px;margin-top:20px;text-wrap:balance}
+#aw .aw-prize{font-size:27px}
 </style>
 
 <div id="aw">
   <div class="aw-snow" id="aw-snow"></div>
   <div class="aw-brand"><img data-logo alt="AIREES"></div>
   <div class="aw-eyebrow">С Новым годом!</div>
-  <h1>Новогоднее колесо <span>подарков</span></h1>
-  <p class="aw-sub">Крутите колесо — каждый пациент выигрывает новогодний приз! Одна попытка на номер телефона.</p>
+  <h1>Новогоднее<br>колесо <span>подарков</span></h1>
+  <p class="aw-sub">Крутите колесо — каждый пациент выигрывает приз! Одна попытка на номер телефона.</p>
 
   <div class="aw-wheel">
     <div class="aw-ptr"></div>
@@ -143,14 +156,13 @@ const CONFIG = {
 /* ========================================================= */
 const COLORS = [["#B3222E","#ffffff"],["#FFF4DC","#7d1424"],["#1F6B4A","#ffffff"],["#E9BD52","#4a1010"],["#B3222E","#ffffff"],["#FFF4DC","#14503a"],["#1F6B4A","#ffffff"],["#E9BD52","#4a1010"]];
 const PRIZES = [
-  { short:"Скидка 5%",               emoji:"❄️", title:"Скидка 5% на любую процедуру",        desc:"Действует на любую услугу клиники." },
-  { short:"Консультация\nв подарок", emoji:"🎅", title:"Бесплатная консультация специалиста", desc:"Первичный приём врача — за наш счёт." },
-  { short:"Скидка 10%",              emoji:"🎄", title:"Скидка 10% на любую процедуру",       desc:"Действует на любую услугу клиники." },
-  { short:"Диагностика\nв подарок",  emoji:"🔔", title:"Экспресс-диагностика в подарок",      desc:"Бесплатная экспресс-диагностика при записи." },
-  { short:"Скидка 15%",              emoji:"⭐", title:"Скидка 15% на процедуру",             desc:"На одну процедуру по вашему выбору." },
-  { short:"Подарок\nот клиники",     emoji:"🎁", title:"Подарок от клиники",                  desc:"Набор по уходу за вами при визите." },
-  { short:"Скидка 20%",              emoji:"☃️", title:"Скидка 20% на процедуру",             desc:"На одну процедуру по вашему выбору." },
-  { short:"Скидка 30%",              emoji:"👑", title:"Главный приз — скидка 30%!",          desc:"На одну процедуру по вашему выбору." }
+  { short:"Скидка 20%", emoji:"🎄", title:"Скидка 20% на процедуру", desc:"На одну процедуру по вашему выбору." },
+  { short:"Купон\n10 000 ₸", emoji:"🎟️", title:"Купон 10 000 ₸ на процедуру", desc:"Действует на процедуру стоимостью от 50 000 ₸." },
+  { short:"Бонус\n5 000 ₸", emoji:"💰", title:"Бонус 5 000 ₸ на счёт клиники", desc:"Зачисляется на ваш счёт в клинике." },
+  { short:"Пилинг\nв подарок", emoji:"✨", title:"Пилинг в подарок", desc:"Процедура за счёт клиники." },
+  { short:"Чистка лица\nв подарок", emoji:"💆‍♀️", title:"Чистка лица в подарок", desc:"Процедура за счёт клиники." },
+  { short:"Мезотерапия\nв подарок", emoji:"💧", title:"Мезотерапия в подарок", desc:"Процедура за счёт клиники." },
+  { short:"Биореви-\nтализация\nв подарок", emoji:"🌟", title:"Биоревитализация одной зоны в подарок", desc:"Процедура на одну зону за счёт клиники." }
 ].map((p,i)=>Object.assign(p,{bg:COLORS[i][0],fg:COLORS[i][1]}));
 
 const $ = id => document.getElementById(id);
@@ -169,7 +181,7 @@ function drawWheel(){
     ctx.save(); ctx.rotate(a0 + ARC/2); ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillStyle=p.fg;
     ctx.font='54px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
     ctx.fillText(p.emoji, R-34, 0);
-    const lines = p.short.split('\n'), avail = (R-110) - 108; let fs = 34;
+    const lines = p.short.split('\n'), avail = (R-110) - 108; let fs = 40;
     const setF = ()=> ctx.font = `800 ${fs}px ${CONFIG.wheelFont}`; setF();
     while(fs>16 && Math.max(...lines.map(t=>ctx.measureText(t).width))>avail){ fs--; setF(); }
     const lh = fs+4, y0 = -((lines.length-1)*lh)/2;
