@@ -118,7 +118,7 @@
     <button class="aw-btn" id="aw-spin" type="button">🎄 Крутить колесо</button>
     <div class="aw-err" id="aw-err"></div>
   </div>
-  <div class="aw-note">Приз действует 14 дней. Чтобы получить его, напишите нам в WhatsApp — приз уже будет указан в сообщении.</div>
+  <div class="aw-note">Подарок действителен до 30 января 2027 года. Чтобы получить его, напишите нам в WhatsApp — приз уже будет указан в сообщении.</div>
 
   <div class="aw-ov" id="aw-ov">
     <div class="aw-card">
@@ -252,7 +252,7 @@ btn.onclick = async ()=>{
 function showResult(res,fresh){
   const p=PRIZES[res.idx];
   $('aw-em').textContent=p.emoji; $('aw-prize').textContent=p.title; $('aw-desc').textContent=p.desc; $('aw-code').textContent=res.code;
-  $('aw-valid').textContent='Действует до '+new Date(res.ts+CONFIG.validDays*86400000).toLocaleDateString('ru-RU',{day:'2-digit',month:'long'});
+  $('aw-valid').textContent='Подарок действителен до 30 января 2027 года';
   $('aw-already').style.display = res.existing?'block':'none';
   const text = `Здравствуйте! Я выиграл(а) приз в колесе подарков клиники AIREES 🎁\nПриз: ${p.title}\nКод приза: ${res.code}\n`+
                (CONFIG.doctor ? `Хочу записаться на приём к врачу: ${CONFIG.doctor}.` : `Хочу записаться и получить подарок.`);
