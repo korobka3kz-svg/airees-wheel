@@ -90,15 +90,30 @@
 #aw h1{color:#fff4dc;font-size:34px}#aw h1 span{color:#f2c75c}
 #aw .aw-sub,#aw .aw-form label{color:#e6f2ea}#aw .aw-note{color:#cfe3d6}
 #aw .aw-ph{box-shadow:0 0 0 5px rgba(255,244,220,.9),0 8px 20px rgba(0,0,0,.4)}
+
+/* ---- тёплая шапка с фото ---- */
+#aw .aw-hero{position:relative;width:100%;max-width:350px;min-height:330px;margin:6px auto 4px;border-radius:30px;overflow:hidden;z-index:2;display:flex;align-items:flex-start;background:linear-gradient(165deg,rgba(255,244,220,.17),rgba(255,244,220,.05));border:1px solid rgba(232,197,101,.6);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#aw .aw-hero-txt{position:relative;z-index:2;width:56%;padding:26px 0 24px 20px}
+#aw .aw-hero-name{font-family:var(--fh);font-size:23px;font-weight:700;line-height:1.1;color:#f6dc8c}
+#aw .aw-hero-role{font-size:12.5px;letter-spacing:.04em;margin:5px 0 14px;color:#cfe3d6}
+#aw .aw-hero-txt p{font-size:15px;line-height:1.5;color:#fff4dc;font-family:var(--fh);font-style:italic;font-size:16px}
+#aw .aw-hero-ph{position:absolute;right:-6px;bottom:0;height:104%;width:auto;max-width:56%;object-fit:contain;object-position:bottom right;filter:drop-shadow(0 6px 14px rgba(0,0,0,.28))}
+
+#aw .aw-hero-txt{width:57%;padding-right:4px}
+#aw .aw-hero-txt p{font-size:14px;line-height:1.48}
+#aw .aw-hero-ph{max-width:48%;height:100%;right:-4px}
 </style>
 
 <div id="aw">
   <div class="aw-snow" id="aw-snow"></div>
-  <div class="aw-doc">
-    <div class="aw-ph"><img data-photo alt="Юлия Германовна"></div>
-    <div class="aw-who"><div class="aw-name">Юлия Германовна</div><div class="aw-role">врач клиники AIREES</div></div>
+  <div class="aw-hero">
+    <div class="aw-hero-txt">
+      <div class="aw-hero-name">Юлия Германовна</div>
+      <div class="aw-hero-role">врач клиники AIREES</div>
+      <p>Дорогие мои! Спасибо, что этот год вы были со мной и доверяли мне свою красоту. К Новому году я приготовила для вас подарок. Крутите колесо!</p>
+    </div>
+    <img class="aw-hero-ph" src="https://korobka3kz-svg.github.io/airees-wheel/photo-yulia.webp" alt="Юлия Германовна">
   </div>
-  <div class="aw-say">«Здравствуйте! Я приготовила для вас небольшой подарок. Покрутите колесо — приз достанется каждому, и я с радостью вас приму.»</div>
   <h1>Новогоднее колесо <span>подарков</span></h1>
   <p class="aw-sub">С Новым годом! Одна попытка на номер телефона — приз достанется каждому.</p>
 
@@ -154,12 +169,12 @@ const CONFIG = {
 const COLORS = [["#0E5A40","#ffffff"],["#FBF4E2","#0E3A2D"],["#9b1c2e","#ffffff"],["#D8B24E","#2a1a05"],["#0E5A40","#ffffff"],["#FBF4E2","#0E3A2D"],["#9b1c2e","#ffffff"],["#D8B24E","#2a1a05"]];
 const PRIZES = [
   { short:"Скидка 20%", emoji:"🎄", title:"Скидка 20% на процедуру", desc:"На одну процедуру по вашему выбору." },
-  { short:"Купон\n10 000 ₸", emoji:"🎟️", title:"Купон 10 000 ₸ на процедуру", desc:"Действует на процедуру стоимостью от 50 000 ₸." },
+  { short:"Купон\n10 000 ₸", emoji:"🎟️", title:"Купон 10 000 ₸ на процедуру", desc:"Скидка 10 000 ₸ при сумме процедур от 50 000 ₸." },
   { short:"Бонус\n5 000 ₸", emoji:"💰", title:"Бонус 5 000 ₸ на счёт клиники", desc:"Зачисляется на ваш счёт в клинике." },
   { short:"Пилинг\nв подарок", emoji:"✨", title:"Пилинг в подарок", desc:"Процедура за счёт клиники." },
   { short:"Чистка лица\nв подарок", emoji:"💆‍♀️", title:"Чистка лица в подарок", desc:"Процедура за счёт клиники." },
-  { short:"Мезотерапия\nв подарок", emoji:"💧", title:"Мезотерапия в подарок", desc:"Процедура за счёт клиники." },
-  { short:"Биореви-\nтализация\nв подарок", emoji:"🌟", title:"Биоревитализация одной зоны в подарок", desc:"Процедура на одну зону за счёт клиники." }
+  { short:"Мезотерапия\nв подарок", emoji:"💧", title:"Мезотерапия в подарок", desc:"Электронный сертификат на процедуру за счёт клиники." },
+  { short:"Биореви-\nтализация\nв подарок", emoji:"🌟", title:"Биоревитализация одной зоны в подарок", desc:"Электронный сертификат на одну зону за счёт клиники." }
 ].map((p,i)=>Object.assign(p,{bg:COLORS[i][0],fg:COLORS[i][1]}));
 
 const $ = id => document.getElementById(id);
