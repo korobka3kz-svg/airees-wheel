@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Сюрприз от Татьяны Олеговны — AIREES</title><style>html,body{margin:0}</style></head><body>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;500;600;700;800&display=swap">
 <style>
 #aw{--bg1:#fff;--bg2:#eee;--ink:#222;--title:#222;--accent:#c90;--btn1:#999;--btn2:#555;--btnsh:#222;--btntx:#fff;--card:#fff;--line:#ccc;--ptr:#222;--sub:#666;--mut:#888;--rim:conic-gradient(from 0deg,#d9bd84,#9c7430,#e9d29a,#9c7430,#d9bd84);
   --fh:system-ui,sans-serif;--fb:system-ui,sans-serif;
@@ -67,26 +67,54 @@
 #aw .aw-say{position:relative;background:#fff;border-radius:22px 22px 22px 6px;padding:16px 18px;margin:12px 0 4px;box-shadow:0 8px 22px rgba(176,58,107,.18);border:2px solid #f7c6d6;font-size:16.5px}
 #aw h1{font-size:40px;font-weight:400;margin-top:14px}
 #aw .aw-prize{font-weight:400;font-size:32px}
+
+#aw{--bg1:#b82a5c;--bg2:#3a0e2a;--ptr:#ffd36a;--btn1:#ff7aa2;--btn2:#c2305f;--btnsh:#7a1a3b;--btntx:#ffffff;--hub:radial-gradient(circle at 35% 28%,#e0457a,#a31f4d 62%,#5c0f2c);--hubb:#ffd36a;--rim:conic-gradient(from 0deg,#fde2b0,#d89a4a,#fff0d0,#d89a4a,#fde2b0);}
+
+/* ---- Новогодняя тема (врач) ---- */
+#aw{padding:44px 22px 44px}
+#aw::before{content:'';position:absolute;left:0;right:0;top:0;height:18px;z-index:6;pointer-events:none;
+  background:radial-gradient(circle at 10px 9px,#ff5a5a 5px,transparent 6px) 0 0/80px 18px,radial-gradient(circle at 30px 9px,#ffd75a 5px,transparent 6px) 0 0/80px 18px,radial-gradient(circle at 50px 9px,#6be0a0 5px,transparent 6px) 0 0/80px 18px,radial-gradient(circle at 70px 9px,#fff 5px,transparent 6px) 0 0/80px 18px;
+  filter:drop-shadow(0 0 4px rgba(255,235,160,.9));animation:awtw 2.4s ease-in-out infinite alternate}
+@keyframes awtw{from{opacity:.65}to{opacity:1}}
+#aw .aw-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#aw .aw-snow i{position:absolute;top:-12px;color:#fff;opacity:.85;animation:awfall linear infinite;text-shadow:0 0 4px rgba(255,255,255,.7)}
+@keyframes awfall{to{transform:translate3d(var(--dx,20px),110vh,0) rotate(360deg)}}
+#aw .aw-wheel,#aw .aw-form,#aw .aw-doc,#aw .aw-say,#aw h1,#aw .aw-sub,#aw .aw-note{position:relative;z-index:2}
+#aw h1{line-height:1.1;margin:22px 0 14px;text-wrap:balance}
+#aw .aw-sub{font-size:16px;line-height:1.5;max-width:300px;margin:0 0 28px;text-wrap:balance}
+#aw .aw-wheel{margin:0 auto 34px}
+#aw .aw-form{max-width:330px}
+#aw .aw-form label{margin:0 0 8px 4px;font-size:14px}
+#aw input[type=tel]{margin:0 0 16px}
+#aw .aw-err{color:#ffb4a8;margin:10px 0 0}
+#aw .aw-note{font-size:13px;line-height:1.5;max-width:300px;margin:14px 0 0;text-wrap:balance}
+#aw .aw-hub{width:26%;padding:0;background:var(--hub);border:3px solid var(--hubb);box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 0 10px rgba(0,0,0,.3)}
+#aw .aw-hub img{width:70%;height:auto;max-width:none;max-height:70%;object-fit:contain;display:block;flex:none}
+#aw .aw-name{color:#fff0f4}#aw .aw-role{color:#ffd0de}
+#aw .aw-say{margin:16px 0 4px}
+#aw h1{color:#fff0f4;font-size:42px;font-weight:400}#aw h1 span{color:#ffd36a}
+#aw .aw-sub,#aw .aw-form label{color:#ffe6ee}#aw .aw-note{color:#ffd0de}
 </style>
 
 <div id="aw">
+  <div class="aw-snow" id="aw-snow"></div>
   <div class="aw-doc">
     <div class="aw-ph"><img data-photo alt="Татьяна Олеговна"></div>
     <div class="aw-who"><div class="aw-name">Татьяна Олеговна</div><div class="aw-role">врач клиники AIREES</div></div>
   </div>
   <div class="aw-say">Привет! Это Татьяна Олеговна 🌸 Я приготовила для вас сюрприз. Крутите колесо — а потом напишите нам, и мы всё организуем!</div>
-  <h1>Колесо <span>подарков</span></h1>
-  <p class="aw-sub">Один раз на номер телефона. Приз достанется каждому!</p>
+  <h1>Новогоднее колесо <span>подарков</span></h1>
+  <p class="aw-sub">С Новым годом! Одна попытка на номер телефона — приз достанется каждому.</p>
 
   <div class="aw-wheel">
     <div class="aw-ptr"></div>
     <div class="aw-rim"><canvas id="aw-canvas" width="800" height="800"></canvas></div>
-    <div class="aw-hub" id="aw-hub"><b>AIREES</b></div>
+    <div class="aw-hub" id="aw-hub"><img alt="A" src="https://korobka3kz-svg.github.io/airees-wheel/emblem-white.png"></div>
   </div>
   <div class="aw-form">
     <label for="aw-phone">Ваш номер WhatsApp</label>
     <input id="aw-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __">
-    <button class="aw-btn" id="aw-spin" type="button">🎡 Крутить колесо</button>
+    <button class="aw-btn" id="aw-spin" type="button">🎄 Крутить колесо</button>
     <div class="aw-err" id="aw-err"></div>
   </div>
   <div class="aw-note">Приз действует 14 дней. Чтобы получить его, напишите нам в WhatsApp — приз уже будет указан в сообщении.</div>
@@ -127,7 +155,7 @@ const CONFIG = {
   "wheelFont": "'Nunito',Arial,sans-serif"
 };
 /* ========================================================= */
-const COLORS = [["#B03A6B", "#ffffff"], ["#FBD9E2", "#6b1d40"], ["#7A2350", "#ffffff"], ["#F4A6BC", "#5a1634"], ["#D9487F", "#ffffff"], ["#FFE9EE", "#6b1d40"], ["#8E2A55", "#ffffff"], ["#E9B96E", "#4a2a05"]];
+const COLORS = [["#C2305F","#ffffff"],["#FFF1F4","#7a1f45"],["#5b2a6e","#ffffff"],["#F0C46A","#4a1a2c"],["#C2305F","#ffffff"],["#FFF1F4","#7a1f45"],["#5b2a6e","#ffffff"],["#F0C46A","#4a1a2c"]];
 const PRIZES = [
   { short:"Скидка 20%", emoji:"🎄", title:"Скидка 20% на процедуру", desc:"На одну процедуру по вашему выбору." },
   { short:"Купон\n10 000 ₸", emoji:"🎟️", title:"Купон 10 000 ₸ на процедуру", desc:"Действует на процедуру стоимостью от 50 000 ₸." },
@@ -147,29 +175,31 @@ const STORE = 'airees_wheel_v3';   // одно хранилище на все с
 function drawWheel(){
   const S = wheel.width, R = S/2;
   ctx.clearRect(0,0,S,S); ctx.save(); ctx.translate(R,R);
+  const X0=178, X1=R-24; let gfs=40;
+  const fits=()=>{ ctx.font=`500 ${gfs}px ${CONFIG.wheelFont}`; return PRIZES.every(q=>q.short.split('\n').every(t=>ctx.measureText(t).width<=X1-X0)); };
+  while(gfs>18 && !fits()) gfs--;
+  
   for(let i=0;i<N;i++){
     const a0 = -Math.PI/2 + i*ARC, a1 = a0 + ARC, p = PRIZES[i];
     ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,R,a0,a1); ctx.closePath();
-    ctx.fillStyle = p.bg; ctx.fill(); ctx.strokeStyle='rgba(255,255,255,.7)'; ctx.lineWidth=3; ctx.stroke();
-    ctx.save(); ctx.rotate(a0 + ARC/2); ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillStyle=p.fg;
-    ctx.font='54px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-    ctx.fillText(p.emoji, R-34, 0);
-    const lines = p.short.split('\n'), avail = (R-110) - 108; let fs = 31;
-    const setF = ()=> ctx.font = `800 ${fs}px ${CONFIG.wheelFont}`; setF();
-    while(fs>16 && Math.max(...lines.map(t=>ctx.measureText(t).width))>avail){ fs--; setF(); }
-    const lh = fs+4, y0 = -((lines.length-1)*lh)/2;
-    lines.forEach((t,k)=> ctx.fillText(t, R-110, y0+k*lh));
+    ctx.fillStyle = p.bg; ctx.fill(); ctx.strokeStyle='#f6dc8c'; ctx.lineWidth=3; ctx.stroke();
+    ctx.save(); ctx.rotate(a0 + ARC/2); ctx.textBaseline='middle'; ctx.fillStyle=p.fg;
+    ctx.textAlign='center'; ctx.font='40px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.fillText(p.emoji, 140, 3);
+    ctx.textAlign='center'; ctx.font=`500 ${gfs}px ${CONFIG.wheelFont}`;
+    const lines = p.short.split('\n'), lh = Math.round(gfs*1.18), y0 = -((lines.length-1)*lh)/2;
+    lines.forEach((t,k)=> ctx.fillText(t, (X0+X1)/2, y0+k*lh));
     ctx.restore();
   }
   for(let i=0;i<N;i++){ const a=-Math.PI/2+i*ARC; ctx.beginPath(); ctx.arc(Math.cos(a)*(R-10),Math.sin(a)*(R-10),6,0,7); ctx.fillStyle='#fff3d6'; ctx.fill(); }
   ctx.restore();
 }
 drawWheel();
-if(document.fonts&&document.fonts.load){ document.fonts.load('800 30px '+CONFIG.wheelFont).then(drawWheel).catch(()=>{}); }
+
+(function(){var s=document.getElementById('aw-snow');if(!s)return;for(var i=0;i<26;i++){var f=document.createElement('i');f.textContent=i%3?'\u2744':'\u2022';f.style.left=(Math.random()*100)+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*14)+'s';f.style.setProperty('--dx',(Math.random()*60-30)+'px');s.appendChild(f);}})();
+if(document.fonts&&document.fonts.load){ document.fonts.load('500 30px '+CONFIG.wheelFont).then(drawWheel).catch(()=>{}); }
 
 // логотип в центре и в шапке, фото врача — если файлы загружены
 (function(){
-  if(CONFIG.logo){ const i=new Image(); i.onload=()=>{ $('aw-hub').innerHTML=''; $('aw-hub').appendChild(i); }; i.src=CONFIG.logo; }
   document.querySelectorAll('#aw [data-logo]').forEach(im=>{
     im.addEventListener('error',()=>{ const d=document.createElement('div'); d.className='aw-wordmark'; d.textContent='AIREES'; im.replaceWith(d); });
     im.src = CONFIG.logo || '';
