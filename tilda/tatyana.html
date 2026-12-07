@@ -1,0 +1,246 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;700;800&display=swap">
+<style>
+#aw{--bg1:#fff;--bg2:#eee;--ink:#222;--title:#222;--accent:#c90;--btn1:#999;--btn2:#555;--btnsh:#222;--btntx:#fff;--card:#fff;--line:#ccc;--ptr:#222;--sub:#666;--mut:#888;--rim:conic-gradient(from 0deg,#d9bd84,#9c7430,#e9d29a,#9c7430,#d9bd84);
+  --fh:system-ui,sans-serif;--fb:system-ui,sans-serif;
+  --bg1:#fff6f8;--bg2:#f6d9e2;--ink:#4A1830;--title:#8E2A55;--accent:#D9487F;--btn1:#ee6f9b;--btn2:#B03A6B;--btnsh:#7A2350;--btntx:#fff;--card:#FFF6F8;--line:#EDB0C3;--ptr:#7A2350;--sub:#8a5a6e;--mut:#a67c8d;--fh:'Marck Script','Nunito',cursive;--fb:'Nunito',-apple-system,Arial,sans-serif;--rim:conic-gradient(from 0deg,#f3c9c0,#c98a86,#fbdcd6,#c98a86,#f3c9c0);
+  position:relative;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% -10%,var(--bg1),var(--bg2) 90%);
+  display:flex;flex-direction:column;align-items:center;padding:18px 16px 28px;overflow:hidden;
+  font-family:var(--fb);color:var(--ink);text-align:left;-webkit-tap-highlight-color:transparent}
+#aw,#aw *{box-sizing:border-box}
+#aw h1{font-family:var(--fh);font-size:28px;line-height:1.15;text-align:center;margin:10px 0 6px;font-weight:700;color:var(--title);padding:0}
+#aw h1 span{color:var(--accent)}
+#aw p{margin:0}
+#aw .aw-sub{font-size:15px;color:var(--sub);text-align:center;margin:0 0 12px;max-width:340px}
+#aw .aw-brand{height:56px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+#aw .aw-brand img{max-height:56px;max-width:220px;display:block}
+#aw .aw-wordmark{font-family:var(--fh);font-size:22px;letter-spacing:.38em;text-transform:uppercase;color:var(--title);font-weight:600;padding-left:.38em}
+#aw .aw-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sub);text-align:center;margin-top:2px}
+
+#aw .aw-wheel{position:relative;width:min(88vw,380px);aspect-ratio:1;margin:10px auto 16px;flex:none}
+#aw .aw-ptr{position:absolute;left:50%;top:-8px;transform:translateX(-50%);z-index:5;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:32px solid var(--ptr);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+#aw .aw-rim{position:absolute;inset:0;border-radius:50%;padding:10px;overflow:hidden;background:var(--rim);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+#aw #aw-canvas{width:100%;height:100%;border-radius:50%;display:block;transition:transform 5.2s cubic-bezier(.12,.62,.08,1);will-change:transform}
+#aw .aw-hub{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--card) 65%,var(--line));box-shadow:0 4px 12px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8%}
+#aw .aw-hub img{max-width:100%;max-height:100%}
+#aw .aw-hub b{font-family:var(--fb);font-size:10.5px;letter-spacing:.04em;color:var(--title)}
+
+#aw .aw-form{width:100%;max-width:340px}
+#aw label{display:block;font-size:13.5px;color:var(--sub);margin:0 0 6px 4px}
+#aw input[type=tel]{width:100%;padding:16px;border-radius:14px;border:2px solid var(--line);background:#fff;font:600 19px var(--fb);color:var(--ink);outline:none;margin:0 0 12px;-webkit-appearance:none}
+#aw input[type=tel]:focus{border-color:var(--accent)}
+#aw .aw-btn{appearance:none;-webkit-appearance:none;border:0;cursor:pointer;width:100%;padding:18px 20px;border-radius:16px;font:800 19px var(--fb);color:var(--btntx);background:linear-gradient(180deg,var(--btn1),var(--btn2));box-shadow:0 6px 0 var(--btnsh),0 12px 22px rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s}
+#aw .aw-btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--btnsh),0 6px 12px rgba(0,0,0,.25)}
+#aw .aw-btn[disabled]{opacity:.55;pointer-events:none}
+#aw .aw-err{color:#b3261e;font-size:14px;text-align:center;min-height:20px;margin:10px 0 0}
+#aw .aw-note{font-size:12.5px;color:var(--mut);text-align:center;margin-top:10px;max-width:320px}
+
+#aw .aw-ov{position:fixed;inset:0;background:rgba(10,10,15,.72);z-index:99999;display:none;align-items:flex-end;justify-content:center}
+#aw .aw-ov.show{display:flex}
+#aw .aw-card{width:100%;max-width:480px;background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;padding:24px 22px 28px;text-align:center;animation:awup .45s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes awup{from{transform:translateY(100%)}to{transform:none}}
+#aw .aw-card .aw-em{font-size:52px;line-height:1}
+#aw .aw-cong{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:6px;font-weight:800}
+#aw .aw-prize{font-family:var(--fh);font-size:25px;font-weight:700;margin:8px 0 6px;line-height:1.2;color:var(--title)}
+#aw .aw-desc{font-size:14.5px;color:var(--sub);margin:0 0 12px}
+#aw .aw-code{display:inline-block;border:2px dashed var(--accent);border-radius:12px;padding:8px 18px;font-size:22px;font-weight:800;letter-spacing:.12em;color:var(--title);background:#fff}
+#aw .aw-valid{font-size:13px;color:var(--mut);margin:8px 0 14px}
+#aw .aw-wa{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:#25d366;color:#fff;font:800 18px var(--fb);padding:17px 18px;border-radius:16px;box-shadow:0 6px 0 #17a14c}
+#aw .aw-wa:active{transform:translateY(3px);box-shadow:0 3px 0 #17a14c}
+#aw .aw-wa svg{width:26px;height:26px;fill:#fff}
+#aw .aw-hint{font-size:12.5px;color:var(--mut);margin-top:12px}
+#aw .aw-already{background:#f6e7c9;color:#7a5a1c;border-radius:10px;padding:8px 12px;font-size:13.5px;margin-bottom:12px;display:none}
+#aw-fx{position:fixed;inset:0;pointer-events:none;z-index:100000}
+
+/* ---- блок «врач обращается к пациенту» ---- */
+#aw .aw-doc{display:flex;align-items:center;gap:14px;width:100%;max-width:360px}
+#aw .aw-ph{flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--card)}
+#aw .aw-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#aw .aw-mono{font-family:var(--fh);font-weight:700;font-size:28px;color:var(--title)}
+#aw .aw-name{font-family:var(--fh);font-size:22px;font-weight:700;color:var(--title);line-height:1.15}
+#aw .aw-role{font-size:13.5px;color:var(--sub);margin-top:3px}
+#aw .aw-say{font-size:16px;line-height:1.45;color:var(--ink);max-width:360px}
+#aw .aw-doc{align-items:flex-end}
+#aw .aw-ph{width:70px;height:70px;border:3px solid #fff;box-shadow:0 6px 16px rgba(176,58,107,.3)}
+#aw .aw-name{font-size:28px;font-weight:400}
+#aw .aw-say{position:relative;background:#fff;border-radius:22px 22px 22px 6px;padding:16px 18px;margin:12px 0 4px;box-shadow:0 8px 22px rgba(176,58,107,.18);border:2px solid #f7c6d6;font-size:16.5px}
+#aw h1{font-size:40px;font-weight:400;margin-top:14px}
+#aw .aw-prize{font-weight:400;font-size:32px}
+</style>
+
+<div id="aw">
+  <div class="aw-doc">
+    <div class="aw-ph"><img data-photo alt="Татьяна Олеговна"></div>
+    <div class="aw-who"><div class="aw-name">Татьяна Олеговна</div><div class="aw-role">врач клиники AIREES</div></div>
+  </div>
+  <div class="aw-say">Привет! Это Татьяна Олеговна 🌸 Я приготовила для вас сюрприз. Крутите колесо — а потом напишите нам, и мы всё организуем!</div>
+  <h1>Колесо <span>подарков</span></h1>
+  <p class="aw-sub">Один раз на номер телефона. Приз достанется каждому!</p>
+
+  <div class="aw-wheel">
+    <div class="aw-ptr"></div>
+    <div class="aw-rim"><canvas id="aw-canvas" width="800" height="800"></canvas></div>
+    <div class="aw-hub" id="aw-hub"><b>AIREES</b></div>
+  </div>
+  <div class="aw-form">
+    <label for="aw-phone">Ваш номер WhatsApp</label>
+    <input id="aw-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __">
+    <button class="aw-btn" id="aw-spin" type="button">🎡 Крутить колесо</button>
+    <div class="aw-err" id="aw-err"></div>
+  </div>
+  <div class="aw-note">Приз действует 14 дней. Чтобы получить его, напишите нам в WhatsApp — приз уже будет указан в сообщении.</div>
+
+  <div class="aw-ov" id="aw-ov">
+    <div class="aw-card">
+      <div class="aw-already" id="aw-already">Вы уже участвовали — приз сохранён за этим номером.</div>
+      <div class="aw-em" id="aw-em">🎁</div>
+      <div class="aw-cong">Поздравляем! Вы выиграли</div>
+      <div class="aw-prize" id="aw-prize"></div>
+      <p class="aw-desc" id="aw-desc"></p>
+      <div class="aw-code" id="aw-code"></div>
+      <div class="aw-valid" id="aw-valid"></div>
+      <a class="aw-wa" id="aw-wa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.01L4 29l8.1-1.57a12 12 0 0 0 3.94.67C22.68 28.1 28 22.7 28 16.06 28 9.4 22.68 3 16.04 3Zm0 21.9c-1.2 0-2.37-.3-3.4-.87l-.5-.28-4.8.93.95-4.66-.3-.52a9.9 9.9 0 0 1-1.5-5.2c0-5.5 4.5-9.97 10-9.97 5.5 0 9.96 4.47 9.96 9.97s-4.46 10.6-9.9 10.6Zm5.5-7.4c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.96 1.18-.17.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.24-.25-.58-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.08 4.5.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.58-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/></svg>
+        Забрать приз в WhatsApp
+      </a>
+      <div class="aw-hint">Нажмите кнопку — откроется чат с готовым сообщением. Отправьте его с этого же номера.</div>
+    </div>
+  </div>
+  <canvas id="aw-fx"></canvas>
+</div>
+
+<script>
+(function(){
+/* =========================================================
+   НАСТРОЙКИ этой страницы
+   ========================================================= */
+const CONFIG = {
+  "whatsapp": "77777704040",
+  "apiUrl": "https://script.google.com/macros/s/AKfycbwaCu-sOaxUHG4PdrM3TXHVPpTE_HeNj_tdstl0r8wUUjjv8jsYnNu9xBW5IoHSnhNngg/exec",
+  "validDays": 14,
+  "logo": "logo.png",
+  "photo": "photo-tatyana.jpg",
+  "src": "tatyana",
+  "doctor": "Татьяна Олеговна",
+  "initials": "ТО",
+  "wheelFont": "'Nunito',Arial,sans-serif"
+};
+/* ========================================================= */
+const COLORS = [["#B03A6B", "#ffffff"], ["#FBD9E2", "#6b1d40"], ["#7A2350", "#ffffff"], ["#F4A6BC", "#5a1634"], ["#D9487F", "#ffffff"], ["#FFE9EE", "#6b1d40"], ["#8E2A55", "#ffffff"], ["#E9B96E", "#4a2a05"]];
+const PRIZES = [
+  { short:"Скидка 5%",               emoji:"🎁", title:"Скидка 5% на любую процедуру",        desc:"Действует на любую услугу клиники." },
+  { short:"Консультация\nв подарок", emoji:"👩‍⚕️", title:"Бесплатная консультация специалиста", desc:"Первичный приём врача — за наш счёт." },
+  { short:"Скидка 10%",              emoji:"✨", title:"Скидка 10% на любую процедуру",       desc:"Действует на любую услугу клиники." },
+  { short:"Диагностика\nв подарок",  emoji:"🔍", title:"Экспресс-диагностика в подарок",      desc:"Бесплатная экспресс-диагностика при записи." },
+  { short:"Скидка 15%",              emoji:"💎", title:"Скидка 15% на процедуру",             desc:"На одну процедуру по вашему выбору." },
+  { short:"Подарок\nот клиники",     emoji:"🌸", title:"Подарок от клиники",                  desc:"Набор по уходу за вами при визите." },
+  { short:"Скидка 20%",              emoji:"🎉", title:"Скидка 20% на процедуру",             desc:"На одну процедуру по вашему выбору." },
+  { short:"Скидка 30%",              emoji:"👑", title:"Главный приз — скидка 30%!",          desc:"На одну процедуру по вашему выбору." }
+].map((p,i)=>Object.assign(p,{bg:COLORS[i][0],fg:COLORS[i][1]}));
+
+const $ = id => document.getElementById(id);
+const N = PRIZES.length, ARC = 2*Math.PI/N;
+const wheel = $('aw-canvas'), ctx = wheel.getContext('2d');
+const btn = $('aw-spin'), phoneEl = $('aw-phone'), errEl = $('aw-err');
+const STORE = 'airees_wheel_v3';   // одно хранилище на все страницы: приз виден везде одинаково
+
+function drawWheel(){
+  const S = wheel.width, R = S/2;
+  ctx.clearRect(0,0,S,S); ctx.save(); ctx.translate(R,R);
+  for(let i=0;i<N;i++){
+    const a0 = -Math.PI/2 + i*ARC, a1 = a0 + ARC, p = PRIZES[i];
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,R,a0,a1); ctx.closePath();
+    ctx.fillStyle = p.bg; ctx.fill(); ctx.strokeStyle='rgba(255,255,255,.7)'; ctx.lineWidth=3; ctx.stroke();
+    ctx.save(); ctx.rotate(a0 + ARC/2); ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillStyle=p.fg;
+    ctx.font='54px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.fillText(p.emoji, R-34, 0);
+    const lines = p.short.split('\n'), avail = (R-110) - 108; let fs = 31;
+    const setF = ()=> ctx.font = `800 ${fs}px ${CONFIG.wheelFont}`; setF();
+    while(fs>16 && Math.max(...lines.map(t=>ctx.measureText(t).width))>avail){ fs--; setF(); }
+    const lh = fs+4, y0 = -((lines.length-1)*lh)/2;
+    lines.forEach((t,k)=> ctx.fillText(t, R-110, y0+k*lh));
+    ctx.restore();
+  }
+  for(let i=0;i<N;i++){ const a=-Math.PI/2+i*ARC; ctx.beginPath(); ctx.arc(Math.cos(a)*(R-10),Math.sin(a)*(R-10),6,0,7); ctx.fillStyle='#fff3d6'; ctx.fill(); }
+  ctx.restore();
+}
+drawWheel();
+if(document.fonts&&document.fonts.load){ document.fonts.load('800 30px '+CONFIG.wheelFont).then(drawWheel).catch(()=>{}); }
+
+// логотип в центре и в шапке, фото врача — если файлы загружены
+(function(){
+  if(CONFIG.logo){ const i=new Image(); i.onload=()=>{ $('aw-hub').innerHTML=''; $('aw-hub').appendChild(i); }; i.src=CONFIG.logo; }
+  document.querySelectorAll('#aw [data-logo]').forEach(im=>{
+    im.addEventListener('error',()=>{ const d=document.createElement('div'); d.className='aw-wordmark'; d.textContent='AIREES'; im.replaceWith(d); });
+    im.src = CONFIG.logo || '';
+  });
+  document.querySelectorAll('#aw [data-photo]').forEach(im=>{
+    im.addEventListener('error',()=>{ const s=document.createElement('span'); s.className='aw-mono'; s.textContent=CONFIG.initials||''; im.replaceWith(s); });
+    im.src = CONFIG.photo || '';
+  });
+})();
+
+function normPhone(s){ let d=String(s).replace(/\D/g,''); if(d.length===11&&d[0]==='8') d='7'+d.slice(1); return d; }
+phoneEl.addEventListener('input',()=>{ errEl.textContent=''; });
+
+async function getPrize(phone){
+  if(CONFIG.apiUrl){
+    const r = await fetch(CONFIG.apiUrl+'?phone='+encodeURIComponent(phone)+'&src='+encodeURIComponent(CONFIG.src), {redirect:'follow'});
+    const j = await r.json(); if(!j.ok) throw new Error(j.error||'server'); return j;
+  }
+  // ДЕМО без сервера: только для проверки вида, от повторов не защищает
+  const db = JSON.parse(localStorage.getItem(STORE+'_demo')||'{}');
+  if(db[phone]) return Object.assign({},db[phone],{existing:true});
+  const idx=Math.floor(Math.random()*N), ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let code='AIREES-';
+  for(let i=0;i<4;i++) code+=ch[Math.floor(Math.random()*ch.length)];
+  db[phone]={idx,code,ts:Date.now()}; localStorage.setItem(STORE+'_demo',JSON.stringify(db));
+  return Object.assign({},db[phone],{existing:false});
+}
+
+let currentRot=0, busy=false;
+function rotateTo(idx, animate){
+  const jitter = animate ? (Math.random()-0.5)*ARC*0.7 : 0;
+  const target = 360 - ((idx+0.5)*ARC + jitter)*180/Math.PI;
+  if(animate){ currentRot = currentRot-(currentRot%360)+360*(6+Math.floor(Math.random()*3))+target; wheel.style.transform=`rotate(${currentRot}deg)`; }
+  else{ wheel.style.transition='none'; currentRot=target; wheel.style.transform=`rotate(${target}deg)`;
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{wheel.style.transition='';})); }
+}
+
+btn.onclick = async ()=>{
+  if(busy) return;
+  const phone = normPhone(phoneEl.value);
+  if(phone.length<10||phone.length>15){ errEl.textContent='Введите номер WhatsApp полностью, например +7 701 123 45 67'; return; }
+  busy=true; btn.disabled=true; errEl.textContent='';
+  let res; try{ res = await getPrize(phone); }
+  catch(e){ busy=false; btn.disabled=false; errEl.textContent='Нет связи. Проверьте интернет и попробуйте ещё раз.'; return; }
+  res.phone=phone; try{ localStorage.setItem(STORE,JSON.stringify(res)); }catch(e){}
+  rotateTo(res.idx,true);
+  setTimeout(()=>{ showResult(res,!res.existing); busy=false; btn.disabled=false; },5400);
+};
+
+function showResult(res,fresh){
+  const p=PRIZES[res.idx];
+  $('aw-em').textContent=p.emoji; $('aw-prize').textContent=p.title; $('aw-desc').textContent=p.desc; $('aw-code').textContent=res.code;
+  $('aw-valid').textContent='Действует до '+new Date(res.ts+CONFIG.validDays*86400000).toLocaleDateString('ru-RU',{day:'2-digit',month:'long'});
+  $('aw-already').style.display = res.existing?'block':'none';
+  const text = `Здравствуйте! Я выиграл(а) приз в колесе подарков клиники AIREES 🎁\nПриз: ${p.title}\nКод приза: ${res.code}\n`+
+               (CONFIG.doctor ? `Хочу записаться на приём к врачу: ${CONFIG.doctor}.` : `Хочу записаться и получить подарок.`);
+  $('aw-wa').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+  $('aw-ov').classList.add('show');
+  if(fresh) confetti();
+  btn.textContent='🎁 Показать мой приз'; btn.onclick=()=>$('aw-ov').classList.add('show');
+  phoneEl.value='+'+res.phone; phoneEl.readOnly=true;
+}
+(function(){ let s=null; try{ s=JSON.parse(localStorage.getItem(STORE)||'null'); }catch(e){}
+  if(s&&PRIZES[s.idx]){ rotateTo(s.idx,false); s.existing=true; showResult(s,false); } })();
+$('aw-ov').addEventListener('click',e=>{ if(e.target.id==='aw-ov') e.currentTarget.classList.remove('show'); });
+
+function confetti(){
+  const c=$('aw-fx'), x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  const cols=COLORS.map(k=>k[0]).concat(['#fff']);
+  const ps=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:6+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;(function tick(){ x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore();});
+    if(++f<200) requestAnimationFrame(tick); else x.clearRect(0,0,c.width,c.height); })();
+}
+})();
+</script>
