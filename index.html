@@ -197,18 +197,19 @@ const STORE = 'airees_wheel_v3';   // одно хранилище на все с
 function drawWheel(){
   const S = wheel.width, R = S/2;
   ctx.clearRect(0,0,S,S); ctx.save(); ctx.translate(R,R);
+  const X0=178, X1=R-24; let gfs=34;
+  const fits=()=>{ ctx.font=`800 ${gfs}px ${CONFIG.wheelFont}`; return PRIZES.every(q=>q.short.split('\n').every(t=>ctx.measureText(t).width<=X1-X0)); };
+  while(gfs>18 && !fits()) gfs--;
+  
   for(let i=0;i<N;i++){
     const a0 = -Math.PI/2 + i*ARC, a1 = a0 + ARC, p = PRIZES[i];
     ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,R,a0,a1); ctx.closePath();
     ctx.fillStyle = p.bg; ctx.fill(); ctx.strokeStyle='#f6dc8c'; ctx.lineWidth=3; ctx.stroke();
-    ctx.save(); ctx.rotate(a0 + ARC/2); ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillStyle=p.fg;
-    ctx.font='54px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-    ctx.fillText(p.emoji, R-34, 0);
-    const lines = p.short.split('\n'), avail = (R-110) - 108; let fs = 40;
-    const setF = ()=> ctx.font = `800 ${fs}px ${CONFIG.wheelFont}`; setF();
-    while(fs>16 && Math.max(...lines.map(t=>ctx.measureText(t).width))>avail){ fs--; setF(); }
-    const lh = fs+4, y0 = -((lines.length-1)*lh)/2;
-    lines.forEach((t,k)=> ctx.fillText(t, R-110, y0+k*lh));
+    ctx.save(); ctx.rotate(a0 + ARC/2); ctx.textBaseline='middle'; ctx.fillStyle=p.fg;
+    ctx.textAlign='center'; ctx.font='40px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.fillText(p.emoji, 140, 3);
+    ctx.textAlign='left'; ctx.font=`800 ${gfs}px ${CONFIG.wheelFont}`;
+    const lines = p.short.split('\n'), lh = Math.round(gfs*1.18), y0 = -((lines.length-1)*lh)/2;
+    lines.forEach((t,k)=> ctx.fillText(t, X0, y0+k*lh));
     ctx.restore();
   }
   for(let i=0;i<N;i++){ const a=-Math.PI/2+i*ARC; ctx.beginPath(); ctx.arc(Math.cos(a)*(R-10),Math.sin(a)*(R-10),6,0,7); ctx.fillStyle='#fff3d6'; ctx.fill(); }
