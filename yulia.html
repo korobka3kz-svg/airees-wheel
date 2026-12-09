@@ -176,11 +176,13 @@ const PRIZES = [
   { short:"Пилинг\nв подарок", emoji:"✨", title:"Пилинг в подарок", desc:"Процедура за счёт клиники." },
   { short:"Чистка лица\nв подарок", emoji:"💆‍♀️", title:"Чистка лица в подарок", desc:"Процедура за счёт клиники." },
   { short:"Мезотерапия\nв подарок", emoji:"💧", title:"Мезотерапия в подарок", desc:"Электронный сертификат на процедуру за счёт клиники." },
-  { short:"Биореви-\nтализация\nв подарок", emoji:"🌟", title:"Биоревитализация одной зоны в подарок", desc:"Электронный сертификат на одну зону за счёт клиники." }
+  { short:"Биореви-\nтализация\nв подарок", emoji:"🌟", title:"Биоревитализация одной зоны в подарок", desc:"Электронный сертификат на одну зону за счёт клиники." },
+  { short:"Массаж лица\nв подарок", emoji:"💗", title:"Массаж лица в подарок", desc:"Процедура за счёт клиники.", hidden:true }
 ].map((p,i)=>Object.assign(p,{bg:COLORS[i][0],fg:COLORS[i][1]}));
 
 const $ = id => document.getElementById(id);
-const N = PRIZES.length, ARC = 2*Math.PI/N;
+const WHEEL = PRIZES.filter(p=>!p.hidden);
+const N = WHEEL.length, ARC = 2*Math.PI/N;
 const wheel = $('aw-canvas'), ctx = wheel.getContext('2d');
 const btn = $('aw-spin'), phoneEl = $('aw-phone'), errEl = $('aw-err');
 const STORE = 'airees_wheel_v3';   // одно хранилище на все страницы: приз виден везде одинаково
@@ -189,11 +191,11 @@ function drawWheel(){
   const S = wheel.width, R = S/2;
   ctx.clearRect(0,0,S,S); ctx.save(); ctx.translate(R,R);
   const X0=178, X1=R-24; let gfs=40;
-  const fits=()=>{ ctx.font=`500 ${gfs}px ${CONFIG.wheelFont}`; return PRIZES.every(q=>q.short.split('\n').every(t=>ctx.measureText(t).width<=X1-X0)); };
+  const fits=()=>{ ctx.font=`500 ${gfs}px ${CONFIG.wheelFont}`; return WHEEL.every(q=>q.short.split('\n').every(t=>ctx.measureText(t).width<=X1-X0)); };
   while(gfs>18 && !fits()) gfs--;
   
   for(let i=0;i<N;i++){
-    const a0 = -Math.PI/2 + i*ARC, a1 = a0 + ARC, p = PRIZES[i];
+    const a0 = -Math.PI/2 + i*ARC, a1 = a0 + ARC, p = WHEEL[i];
     ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,R,a0,a1); ctx.closePath();
     ctx.fillStyle = p.bg; ctx.fill(); ctx.strokeStyle='#f6dc8c'; ctx.lineWidth=3; ctx.stroke();
     ctx.save(); ctx.rotate(a0 + ARC/2); ctx.textBaseline='middle'; ctx.fillStyle=p.fg;
@@ -243,7 +245,8 @@ async function getPrize(phone){
 let currentRot=0, busy=false;
 function rotateTo(idx, animate){
   const jitter = animate ? (Math.random()-0.5)*ARC*0.7 : 0;
-  const target = 360 - ((idx+0.5)*ARC + jitter)*180/Math.PI;
+  const wi = WHEEL.indexOf(PRIZES[idx]), k = wi<0 ? Math.floor(Math.random()*N) : wi;
+  const target = 360 - ((k+0.5)*ARC + jitter)*180/Math.PI;
   if(animate){ currentRot = currentRot-(currentRot%360)+360*(6+Math.floor(Math.random()*3))+target; wheel.style.transform=`rotate(${currentRot}deg)`; }
   else{ wheel.style.transition='none'; currentRot=target; wheel.style.transform=`rotate(${target}deg)`;
         requestAnimationFrame(()=>requestAnimationFrame(()=>{wheel.style.transition='';})); }
