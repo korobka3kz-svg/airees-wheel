@@ -30,7 +30,7 @@ h1{font-family:'Cormorant',serif;font-weight:600;font-size:31px;line-height:1.1;
 @keyframes pop{from{transform:scale(.6) translateY(-30px);opacity:0}}
 .prize small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .prize b{display:block;font-family:'Cormorant',serif;font-weight:600;font-size:29px;line-height:1.12;color:var(--mocha)}
-.prize em{display:block;font-style:normal;font-size:13px;color:#7b6558;margin:10px 0 14px}
+.prize em{display:block;font-style:normal;font-size:13px;color:#7b6558;margin:0 0 14px}
 .code{display:inline-block;font-family:'Cormorant',serif;font-weight:600;font-size:26px;letter-spacing:.12em;color:var(--mocha);border:1.5px dashed var(--gold);border-radius:12px;padding:8px 18px;background:#fffaf3}
 .note{font-size:14px;line-height:1.45;font-weight:300;margin:14px 0 16px}
 .btn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--mocha);color:#fff;font:500 16px 'Jost',sans-serif;padding:15px;border-radius:14px;letter-spacing:.02em}
@@ -52,7 +52,7 @@ h1{font-family:'Cormorant',serif;font-weight:600;font-size:31px;line-height:1.1;
 <p class="hint" id="hint">Нажмите на карточку</p>
 
 <div class="prize" id="prize">
-  <small>ваш подарок</small><b id="pz"></b><em id="pv"></em>
+  <em id="pv"></em><b id="pz" style="display:none"></b>
   <div class="code" id="code"></div>
   <p class="note">Покажите этот экран или назовите код администратору при записи на следующий визит. Подарок действует 30 дней.</p>
   <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Забронировать подарок в WhatsApp</a>
