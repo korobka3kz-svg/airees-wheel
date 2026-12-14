@@ -106,16 +106,10 @@ function sparks(el){
     document.body.appendChild(s);setTimeout(function(n){return function(){n.remove()}}(s),1300)}
 }
 
-var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-if(saved){
-  boxes.classList.add('picked');var b=btns[saved.i];b.classList.add('sel','open');
-  $('hint').textContent='Вы уже выбрали подарок. Он ждёт вас на следующем визите.';
-  showPrize(saved,false);
-}else{
+{
   btns.forEach(function(b){b.addEventListener('click',function(){
     if(boxes.classList.contains('picked'))return;
     var g={i:+b.dataset.i,p:pick().t,c:mkCode(),u:Date.now()+DAYS*864e5};
-    try{localStorage.setItem(KEY,JSON.stringify(g))}catch(e){}
     boxes.classList.add('picked');b.classList.add('sel','shake');$('hint').textContent='';
     setTimeout(function(){b.classList.remove('shake');b.classList.add('open');sparks(b);setTimeout(function(){showPrize(g,true)},500)},520);
   })});
