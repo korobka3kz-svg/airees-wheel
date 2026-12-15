@@ -59,9 +59,13 @@ h1:after{content:"";display:block;width:54px;height:1px;background:var(--gold);m
 .ppr{margin-top:12px;font:400 15px 'Jost',sans-serif;letter-spacing:.06em;color:#8d7b6f}
 .ppr s{text-decoration-thickness:2px;margin-right:8px;font-size:17px}
 .ppr b{font:600 17px 'Jost',sans-serif!important;font-style:normal!important;letter-spacing:.14em!important;text-transform:uppercase;color:#2f7d4f}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#snd{position:fixed;top:10px;right:10px;z-index:60;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;font-size:18px;line-height:1;cursor:pointer;backdrop-filter:blur(4px)}
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
+<button id="snd" type="button" aria-label="Музыка">♪</button>
 <header><img src="https://korobka3kz-svg.github.io/airees-wheel/emblem-white.png" alt="AIREES"></header>
 <h1>Выберите свой подарок</h1>
 <p class="lead">Сотрите любые три карточки. Под ними спрятаны подарки на ваш следующий визит. Из открытых трёх выберите один.</p>
@@ -207,6 +211,60 @@ function choose(o){
   $('prize').className='prize show';
   setTimeout(function(){$('prize').scrollIntoView({behavior:'smooth',block:'center'})},350);
 }
+
+/* снегопад */
+(function(){
+  var cv=document.getElementById('snow'),ctx=cv.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2),fl=[];
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();window.addEventListener('resize',size);
+  var N=Math.round(Math.min(60,Math.max(28,W/9)));
+  for(var i=0;i<N;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*2.8,v:.35+Math.random()*.7,p:Math.random()*6.28,a:.55+Math.random()*.4});
+  var t=0;
+  (function loop(){
+    t+=.016;ctx.clearRect(0,0,W,H);
+    fl.forEach(function(f){
+      f.y+=f.v;f.x+=Math.sin(t*.8+f.p)*.35;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W}
+      ctx.globalAlpha=f.a;ctx.shadowColor='rgba(150,120,80,.55)';ctx.shadowBlur=3;ctx.fillStyle='#fff';
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.3);ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+/* новогодняя музыка (Jingle Bells, синтез в браузере) */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext,btn=document.getElementById('snd');
+  if(!AC){btn.style.display='none';return}
+  var ctx=null,master=null,on=true,started=false,timer=null;
+  var F={C:261.63,D:293.66,E:329.63,F:349.23,G:392,c:523.25};
+  var M=[['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4],
+    ['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',1],['E',.5],['E',.5],['E',1],['D',1],['D',1],['E',1],['D',2],['G',2],
+    ['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4],
+    ['F',1],['F',1],['F',1],['F',1],['F',1],['E',1],['E',1],['E',.5],['E',.5],['G',1],['G',1],['F',1],['D',1],['C',4]];
+  var beat=.4;
+  function note(f,at,dur){
+    [[1,.5],[2,.12]].forEach(function(h){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type=h[0]===1?'triangle':'sine';o.frequency.value=f*h[0];
+      g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(h[1]*.5,at+.012);g.gain.exponentialRampToValueAtTime(.0008,at+Math.max(dur,.5)+.5);
+      o.connect(g);g.connect(master);o.start(at);o.stop(at+dur+1.1);
+    });
+  }
+  function play(){
+    var at=ctx.currentTime+.1;
+    M.forEach(function(n){note(F[n[0]],at,n[1]*beat);at+=n[1]*beat});
+    timer=setTimeout(play,(at-ctx.currentTime+1.5)*1000);
+  }
+  function start(){
+    if(started)return;
+    try{ctx=new AC();master=ctx.createGain();master.gain.value=on?.35:0;master.connect(ctx.destination);
+      if(ctx.state==='suspended')ctx.resume();started=true;play();}catch(e){}
+  }
+  function paint(){btn.textContent=on?'♪':'×';btn.style.opacity=on?1:.6;btn.style.background=on?'rgba(255,255,255,.14)':'rgba(0,0,0,.25)'}
+  btn.addEventListener('click',function(e){e.stopPropagation();on=!on;if(!started)start();if(master)master.gain.value=on?.35:0;paint()});
+  ['pointerdown','touchstart','click','keydown'].forEach(function(ev){document.addEventListener(ev,function h(e){if(e.target===btn)return;start();document.removeEventListener(ev,h)},{passive:true})});
+  paint();
+})();
 </script>
 </body>
 </html>
