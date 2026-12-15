@@ -143,6 +143,23 @@ items.forEach(function(el,k){
   cv.addEventListener('mousedown',start);window.addEventListener('mousemove',scratch);window.addEventListener('mouseup',end);
   cv.addEventListener('touchstart',start,{passive:false});cv.addEventListener('touchmove',scratch,{passive:false});cv.addEventListener('touchend',end);
 });
+var KEYD='airees_visit_day_v1';
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function showFinal(g){
+  $('pz').textContent=g.p;$('pv').textContent='действует до '+fmt(new Date(g.u));$('code').textContent=g.c;
+  $('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Здравствуйте! Мой подарок на следующий визит: «'+g.p+'», код '+g.c+'. Хочу записаться.');
+  $('prize').className='prize show';
+}
+(function restore(){
+  var sv=null;try{sv=JSON.parse(localStorage.getItem(KEYD)||'null')}catch(e){}
+  if(!sv||sv.d!==today())return;
+  stage=3;
+  items.forEach(function(el,k){var cv=el.querySelector('canvas');cv.style.display='none';
+    if(k===sv.i){el.querySelector('i').textContent=sv.e;el.querySelector('b').textContent=sv.s;el.classList.add('sel')}else el.classList.add('dim')});
+  $('cnt').textContent='Сегодня вы уже выбрали подарок';
+  $('hint').textContent='Новая попытка будет доступна завтра';
+  showFinal(sv.g);
+})();
 var t2=0;
 function stage2(){
   stage=2;t2=Date.now();
@@ -157,6 +174,7 @@ function choose(o){
   opened.forEach(function(x){x.el.classList.remove('pick');if(x!==o)x.el.classList.add('dim')});
   o.el.classList.add('sel');sparks(o.el);
   $('cnt').textContent='Ваш подарок выбран';$('hint').textContent='';
+  try{localStorage.setItem(KEYD,JSON.stringify({d:today(),g:g,i:items.indexOf(o.el),e:o.p.e,s:o.p.s}))}catch(e){}
   $('pz').textContent=g.p;$('pv').textContent='действует до '+fmt(new Date(g.u));$('code').textContent=g.c;
   $('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Здравствуйте! Мой подарок на следующий визит: «'+g.p+'», код '+g.c+'. Хочу записаться.');
   $('prize').className='prize show';
