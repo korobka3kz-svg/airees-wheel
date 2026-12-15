@@ -88,7 +88,7 @@ var WHATSAPP = '77777704040';
 var PRIZES = [
   {t:'Green peel в подарок к основной процедуре', s:'Green peel', e:'🌿', w:8},
   {t:'Жёлтый пилинг в подарок к основной процедуре', s:'Жёлтый пилинг', e:'🍋', w:8},
-  {t:'Пилинг от Жармен в подарок к основной процедуре', s:'Пилинг от Жармен', e:'💫', w:8},
+  {t:'Пилинг от Germaine de Capuccini в подарок к основной процедуре', s:'Пилинг Germaine de Capuccini', e:'💫', w:8},
   {t:'Уходовый протокол в подарок к основной процедуре', s:'Уходовый протокол', e:'🧴', w:8},
   {t:'Мезотерапия в подарок к основной процедуре', s:'Мезотерапия', e:'💧', w:6},
   {t:'PRP в подарок к основной процедуре', s:'PRP', e:'🩸', w:5},
@@ -139,7 +139,7 @@ items.forEach(function(el,k){
     if(done||stage!==1)return;done=true;
     var left=PRIZES.filter(function(p){return opened.every(function(o){return o.p!==p})});
     var p=pickFrom(left);opened.push({el:el,p:p});
-    el.querySelector('i').textContent=p.e;el.querySelector('b').textContent=p.s;
+    el.querySelector('i').textContent=p.e;el.querySelector('b').textContent=p.s;el.querySelector('b').style.fontSize=p.s.length>18?'14px':'';
     cv.style.transition='opacity .4s';cv.style.opacity=0;setTimeout(function(){cv.style.display='none'},420);
     sparks(el);$('cnt').textContent='Открыто '+opened.length+' из 3';
     if(opened.length===3)stage2();
