@@ -145,6 +145,7 @@ items.forEach(function(el,k){
 });
 var KEYD='airees_visit_day_v1';
 function saveDay(v){
+  return;
   try{localStorage.setItem(KEYD,v)}catch(e){}
   try{sessionStorage.setItem(KEYD,v)}catch(e){}
   try{document.cookie=KEYD+'='+encodeURIComponent(v)+';max-age=86400;path=/;SameSite=Lax'}catch(e){}
@@ -163,6 +164,8 @@ function showFinal(g){
   $('prize').className='prize show';
 }
 (function restore(){
+  try{localStorage.removeItem(KEYD);sessionStorage.removeItem(KEYD);document.cookie=KEYD+'=;max-age=0;path=/'}catch(e){}
+  return;
   var sv=null;try{sv=JSON.parse(loadDay()||'null')}catch(e){}
   if(!sv||sv.d!==today())return;
   stage=3;
