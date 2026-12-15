@@ -15,22 +15,25 @@ header{width:calc(100% + 32px);background:var(--mocha);padding:22px 0 18px;text-
 header img{height:46px}
 h1{font-family:'Cormorant',serif;font-weight:600;font-size:31px;line-height:1.1;text-align:center;margin:26px 0 8px;color:var(--mocha)}
 .lead{max-width:330px;text-align:center;font-weight:300;font-size:16px;line-height:1.45;margin:0 0 26px}
-.cards{display:flex;flex-direction:column;align-items:center;width:100%}
-.sc{position:relative;width:min(100%,340px);height:132px;margin-bottom:14px;border-radius:20px;box-shadow:0 14px 30px rgba(94,66,52,.22);overflow:hidden;background:#fffaf3;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;transition:max-height .5s,opacity .45s,margin .5s,transform .3s;max-height:132px}
-.sc:active{transform:scale(.98)}
-.sc .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 18px;border:2px solid var(--gold);border-radius:20px;background:linear-gradient(160deg,#fffdf9,#f3e7d6)}
-.sc .in small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-.sc .in b{font-family:'Cormorant',serif;font-weight:600;font-size:25px;line-height:1.1;color:var(--mocha)}
-.sc canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:20px}
-.cards.picked .sc:not(.sel){max-height:0;opacity:0;margin:0;box-shadow:none;pointer-events:none}
-.cards.picked .sc.sel{cursor:default;box-shadow:0 18px 40px rgba(94,66,52,.28)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:360px}
+.sc{position:relative;aspect-ratio:1/1.12;border-radius:16px;box-shadow:0 8px 18px rgba(94,66,52,.2);overflow:hidden;background:#fffaf3;user-select:none;-webkit-user-select:none;transition:opacity .4s,transform .3s,box-shadow .3s}
+.sc .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;border:2px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,#fffdf9,#f3e7d6)}
+.sc .in i{font-style:normal;font-size:30px;line-height:1;margin-bottom:6px}
+.sc .in b{font-family:'Cormorant',serif;font-weight:600;font-size:17px;line-height:1.05;color:var(--mocha)}
+.sc canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;touch-action:none;cursor:grab}
+.sc.locked{opacity:.3;pointer-events:none}
+.sc.pick{cursor:pointer;box-shadow:0 0 0 3px var(--gold),0 10px 24px rgba(184,149,90,.5);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.sc.sel{animation:none;transform:scale(1.06);box-shadow:0 0 0 4px var(--gold),0 14px 30px rgba(94,66,52,.35)}
+.sc.dim{opacity:.35;pointer-events:none;animation:none}
+.cnt{margin:18px 0 0;font:500 15px 'Jost',sans-serif;color:var(--mocha);text-align:center}
 .hint{margin:6px 0 0;font-size:14px;color:#7b6558;font-weight:300;text-align:center;min-height:20px}
 .prize{display:none;width:min(100%,340px);margin-top:22px;text-align:center;border:2px solid var(--gold);border-radius:22px;padding:22px 20px;background:linear-gradient(160deg,#fffdf9,#f3e7d6);box-shadow:0 18px 40px rgba(94,66,52,.2)}
 .prize.show{display:block;animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{from{transform:scale(.6) translateY(-30px);opacity:0}}
 .prize small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .prize b{display:block;font-family:'Cormorant',serif;font-weight:600;font-size:29px;line-height:1.12;color:var(--mocha)}
-.prize em{display:block;font-style:normal;font-size:13px;color:#7b6558;margin:0 0 14px}
+.prize em{display:block;font-style:normal;font-size:13px;color:#7b6558;margin:10px 0 14px}
 .code{display:inline-block;font-family:'Cormorant',serif;font-weight:600;font-size:26px;letter-spacing:.12em;color:var(--mocha);border:1.5px dashed var(--gold);border-radius:12px;padding:8px 18px;background:#fffaf3}
 .note{font-size:14px;line-height:1.45;font-weight:300;margin:14px 0 16px}
 .btn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--mocha);color:#fff;font:500 16px 'Jost',sans-serif;padding:15px;border-radius:14px;letter-spacing:.02em}
@@ -41,18 +44,25 @@ h1{font-family:'Cormorant',serif;font-weight:600;font-size:31px;line-height:1.1;
 </head>
 <body>
 <header><img src="https://korobka3kz-svg.github.io/airees-wheel/emblem-white.png" alt="AIREES"></header>
-<h1>Выберите свою карточку</h1>
-<p class="lead">Спасибо, что выбрали AIREES. На каждой карточке спрятан подарок на ваш следующий визит. Выберите одну, а затем сотрите защитный слой.</p>
+<h1>Выберите свой подарок</h1>
+<p class="lead">Сотрите любые три карточки. Под ними спрятаны подарки на ваш следующий визит. Из открытых трёх выберите один.</p>
 
 <div class="cards" id="cards">
-  <div class="sc" data-i="0"><div class="in"><small>ваш подарок</small><b></b></div><canvas></canvas></div>
-  <div class="sc" data-i="1"><div class="in"><small>ваш подарок</small><b></b></div><canvas></canvas></div>
-  <div class="sc" data-i="2"><div class="in"><small>ваш подарок</small><b></b></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
 </div>
-<p class="hint" id="hint">Нажмите на карточку</p>
+<p class="cnt" id="cnt">Открыто 0 из 3</p>
+<p class="hint" id="hint">Сотрите три карточки, а потом выберите один подарок</p>
 
 <div class="prize" id="prize">
-  <em id="pv"></em><b id="pz" style="display:none"></b>
+  <small>ваш подарок</small><b id="pz"></b><em id="pv"></em>
   <div class="code" id="code"></div>
   <p class="note">Покажите этот экран или назовите код администратору при записи на следующий визит. Подарок действует 30 дней.</p>
   <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Забронировать подарок в WhatsApp</a>
@@ -62,89 +72,85 @@ h1{font-family:'Cormorant',serif;font-weight:600;font-size:31px;line-height:1.1;
 <script>
 var WHATSAPP = '77777704040';
 var PRIZES = [
-  {t:'Скидка 5% на следующую процедуру', w:30},
-  {t:'Скидка 10% на следующую процедуру', w:22},
-  {t:'Бонус 3 000 ₸ на следующий визит', w:20},
-  {t:'Экспресс-диагностика кожи в подарок', w:12},
-  {t:'Уходовая маска в подарок к процедуре', w:10},
-  {t:'Бонус 10 000 ₸ на следующий визит', w:4},
-  {t:'Пилинг BioRePeel в подарок к основной процедуре', w:10},
-  {t:'Скидка 20% на следующую процедуру', w:2}
+  {t:'Скидка 5% на следующую процедуру', s:'Скидка 5%', e:'🏷', w:30},
+  {t:'Скидка 10% на следующую процедуру', s:'Скидка 10%', e:'🎀', w:22},
+  {t:'Бонус 3 000 ₸ на следующий визит', s:'Бонус 3 000 ₸', e:'💰', w:20},
+  {t:'Экспресс-диагностика кожи в подарок', s:'Диагностика кожи', e:'🔍', w:12},
+  {t:'Уходовая маска в подарок к процедуре', s:'Маска в подарок', e:'🧖', w:10},
+  {t:'Бонус 10 000 ₸ на следующий визит', s:'Бонус 10 000 ₸', e:'💎', w:4},
+  {t:'Пилинг BioRePeel в подарок к основной процедуре', s:'Пилинг BioRePeel', e:'✨', w:10},
+  {t:'Скидка 20% на следующую процедуру', s:'Скидка 20%', e:'🎁', w:2}
 ];
-var DAYS = 30;
-function pick(){var s=0,i;PRIZES.forEach(function(p){s+=p.w});var r=Math.random()*s;for(i=0;i<PRIZES.length;i++){r-=PRIZES[i].w;if(r<0)return PRIZES[i]}return PRIZES[0]}
+var WHATSAPP = '77777704040', DAYS = 30;
+function pickFrom(list){var s=0,i;list.forEach(function(p){s+=p.w});var r=Math.random()*s;for(i=0;i<list.length;i++){r-=list[i].w;if(r<0)return list[i]}return list[0]}
 function mkCode(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c='';for(var i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];return 'AIREES-'+c}
 function fmt(d){return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
 var $=function(id){return document.getElementById(id)};
-var cards=$('cards'),items=[].slice.call(cards.querySelectorAll('.sc'));
-function showPrize(g){
-  $('pz').textContent=g.p;$('pv').textContent='действует до '+fmt(new Date(g.u));$('code').textContent=g.c;
-  $('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Здравствуйте! Мой подарок на следующий визит: «'+g.p+'», код '+g.c+'. Хочу записаться.');
-  $('prize').className='prize show';
-  setTimeout(function(){$('prize').scrollIntoView({behavior:'smooth',block:'center'})},300);
-}
+var cards=$('cards'),items=[].slice.call(cards.querySelectorAll('.sc')),opened=[],stage=1;
+
 function sparks(el){
   var r=el.getBoundingClientRect(),cols=['#b8955a','#e4c98f','#5e4234','#d9b6a0'];
-  for(var i=0;i<30;i++){var s=document.createElement('i');s.className='spark';
+  for(var i=0;i<22;i++){var s=document.createElement('i');s.className='spark';
     s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';s.style.background=cols[i%4];
-    var a=Math.random()*6.28,d=70+Math.random()*130;
+    var a=Math.random()*6.28,d=50+Math.random()*100;
     s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');
     document.body.appendChild(s);setTimeout(function(n){return function(){n.remove()}}(s),1300)}
 }
-function paint(cv,n){
+function cover(cv,n){
   var r=cv.parentNode.getBoundingClientRect(),dpr=window.devicePixelRatio||1,W=r.width,H=r.height,ctx=cv.getContext('2d');
   cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
   var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#cdb48a');g.addColorStop(.5,'#ecd9b0');g.addColorStop(1,'#b8955a');
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  ctx.globalAlpha=.22;ctx.fillStyle='#fff';
-  for(var i=-H;i<W;i+=16){ctx.beginPath();ctx.moveTo(i,H);ctx.lineTo(i+H,0);ctx.lineTo(i+H+7,0);ctx.lineTo(i+7,H);ctx.fill()}
-  ctx.globalAlpha=1;ctx.fillStyle='#5e4234';ctx.textAlign='center';
-  ctx.font='600 34px Cormorant, serif';ctx.fillText('№ '+n,W/2,H/2+2);
-  ctx.font='400 13px Jost, sans-serif';ctx.fillText('нажмите, чтобы выбрать',W/2,H/2+26);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=.22;ctx.fillStyle='#fff';
+  for(var i=-H;i<W;i+=14){ctx.beginPath();ctx.moveTo(i,H);ctx.lineTo(i+H,0);ctx.lineTo(i+H+6,0);ctx.lineTo(i+6,H);ctx.fill()}
+  ctx.globalAlpha=1;ctx.fillStyle='#5e4234';ctx.textAlign='center';ctx.font='600 30px Cormorant, serif';ctx.fillText(n,W/2,H/2+10);
 }
-items.forEach(function(el,k){paint(el.querySelector('canvas'),k+1)});
-window.addEventListener('load',function(){items.forEach(function(el,k){if(!cards.classList.contains('picked'))paint(el.querySelector('canvas'),k+1)})});
-
-function choose(el){
-  if(cards.classList.contains('picked'))return;
-  var g={p:pick().t,c:mkCode(),u:Date.now()+DAYS*864e5};
-  cards.classList.add('picked');el.classList.add('sel');
-  el.querySelector('b').textContent=g.p;
-  $('hint').textContent='Сотрите защитный слой пальцем';
-  var cv=el.querySelector('canvas'),ctx=cv.getContext('2d'),done=false,down=false,last=null,moves=0;
-  // перерисовать защитный слой без подписи «нажмите»
-  setTimeout(function(){
-    var r=el.getBoundingClientRect(),dpr=window.devicePixelRatio||1,W=r.width,H=r.height;
-    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    var gr=ctx.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#cdb48a');gr.addColorStop(.5,'#ecd9b0');gr.addColorStop(1,'#b8955a');
-    ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);ctx.globalAlpha=.22;ctx.fillStyle='#fff';
-    for(var i=-H;i<W;i+=16){ctx.beginPath();ctx.moveTo(i,H);ctx.lineTo(i+H,0);ctx.lineTo(i+H+7,0);ctx.lineTo(i+7,H);ctx.fill()}
-    ctx.globalAlpha=1;ctx.fillStyle='#5e4234';ctx.textAlign='center';ctx.font='600 30px Cormorant, serif';ctx.fillText('AIREES',W/2,H/2-2);
-    ctx.font='400 13px Jost, sans-serif';ctx.fillText('сотрите, чтобы открыть подарок',W/2,H/2+24);
-  },0);
+items.forEach(function(el,k){
+  var cv=el.querySelector('canvas'),ctx=cv.getContext('2d'),down=false,last=null,moves=0,done=false;
+  cover(cv,k+1);
   function pos(e){var r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return{x:p.clientX-r.left,y:p.clientY-r.top}}
   function scratch(e){
-    if(!down||done)return;e.preventDefault();var p=pos(e);
-    ctx.globalCompositeOperation='destination-out';ctx.lineWidth=36;ctx.lineCap='round';ctx.beginPath();
+    if(!down||done||stage!==1)return;e.preventDefault();var p=pos(e);
+    ctx.globalCompositeOperation='destination-out';ctx.lineWidth=24;ctx.lineCap='round';ctx.beginPath();
     ctx.moveTo((last||p).x,(last||p).y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;
-    if(++moves%8===0)check();
+    if(++moves%5===0)check();
   }
   function check(){
     var d=ctx.getImageData(0,0,cv.width,cv.height).data,n=0,t=0;
-    for(var i=3;i<d.length;i+=64){t++;if(d[i]<20)n++}
-    if(n/t>.5)reveal();
+    for(var i=3;i<d.length;i+=32){t++;if(d[i]<20)n++}
+    if(n/t>.45)reveal();
   }
   function reveal(){
-    if(done)return;done=true;cv.style.transition='opacity .5s';cv.style.opacity=0;
-    setTimeout(function(){cv.style.display='none'},520);
-    $('hint').textContent='';sparks(el);setTimeout(function(){showPrize(g)},350);
+    if(done||stage!==1)return;done=true;
+    var left=PRIZES.filter(function(p){return opened.every(function(o){return o.p!==p})});
+    var p=pickFrom(left);opened.push({el:el,p:p});
+    el.querySelector('i').textContent=p.e;el.querySelector('b').textContent=p.s;
+    cv.style.transition='opacity .4s';cv.style.opacity=0;setTimeout(function(){cv.style.display='none'},420);
+    sparks(el);$('cnt').textContent='Открыто '+opened.length+' из 3';
+    if(opened.length===3)stage2();
   }
-  function start(e){down=true;last=null;scratch(e)}
-  function end(){down=false;last=null;if(!done)check()}
+  function start(e){if(stage!==1||done)return;down=true;last=null;scratch(e)}
+  function end(){down=false;last=null;if(!done&&stage===1)check()}
   cv.addEventListener('mousedown',start);window.addEventListener('mousemove',scratch);window.addEventListener('mouseup',end);
   cv.addEventListener('touchstart',start,{passive:false});cv.addEventListener('touchmove',scratch,{passive:false});cv.addEventListener('touchend',end);
+});
+function stage2(){
+  stage=2;
+  items.forEach(function(el){if(!opened.some(function(o){return o.el===el}))el.classList.add('locked')});
+  opened.forEach(function(o){o.el.classList.add('pick');o.el.addEventListener('click',function(){choose(o)})});
+  $('cnt').textContent='Выберите один из трёх подарков';
+  $('hint').textContent='Нажмите на тот, который хотите забрать';
 }
-items.forEach(function(el){el.addEventListener('click',function(){choose(el)})});
+function choose(o){
+  if(stage!==2)return;stage=3;
+  var g={p:o.p.t,c:mkCode(),u:Date.now()+DAYS*864e5};
+  opened.forEach(function(x){x.el.classList.remove('pick');if(x!==o)x.el.classList.add('dim')});
+  o.el.classList.add('sel');sparks(o.el);
+  $('cnt').textContent='Ваш подарок выбран';$('hint').textContent='';
+  $('pz').textContent=g.p;$('pv').textContent='действует до '+fmt(new Date(g.u));$('code').textContent=g.c;
+  $('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Здравствуйте! Мой подарок на следующий визит: «'+g.p+'», код '+g.c+'. Хочу записаться.');
+  $('prize').className='prize show';
+  setTimeout(function(){$('prize').scrollIntoView({behavior:'smooth',block:'center'})},350);
+}
 </script>
 </body>
 </html>
