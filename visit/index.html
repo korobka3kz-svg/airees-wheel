@@ -144,6 +144,18 @@ items.forEach(function(el,k){
   cv.addEventListener('touchstart',start,{passive:false});cv.addEventListener('touchmove',scratch,{passive:false});cv.addEventListener('touchend',end);
 });
 var KEYD='airees_visit_day_v1';
+function saveDay(v){
+  try{localStorage.setItem(KEYD,v)}catch(e){}
+  try{sessionStorage.setItem(KEYD,v)}catch(e){}
+  try{document.cookie=KEYD+'='+encodeURIComponent(v)+';max-age=86400;path=/;SameSite=Lax'}catch(e){}
+}
+function loadDay(){
+  var v=null;
+  try{v=localStorage.getItem(KEYD)}catch(e){}
+  if(!v)try{v=sessionStorage.getItem(KEYD)}catch(e){}
+  if(!v){var m=document.cookie.match(new RegExp('(?:^|; )'+KEYD+'=([^;]*)'));if(m)try{v=decodeURIComponent(m[1])}catch(e){}}
+  return v;
+}
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function showFinal(g){
   $('pz').textContent=g.p;$('pv').textContent='действует до '+fmt(new Date(g.u));$('code').textContent=g.c;
@@ -151,7 +163,7 @@ function showFinal(g){
   $('prize').className='prize show';
 }
 (function restore(){
-  var sv=null;try{sv=JSON.parse(localStorage.getItem(KEYD)||'null')}catch(e){}
+  var sv=null;try{sv=JSON.parse(loadDay()||'null')}catch(e){}
   if(!sv||sv.d!==today())return;
   stage=3;
   items.forEach(function(el,k){var cv=el.querySelector('canvas');cv.style.display='none';
@@ -174,7 +186,7 @@ function choose(o){
   opened.forEach(function(x){x.el.classList.remove('pick');if(x!==o)x.el.classList.add('dim')});
   o.el.classList.add('sel');sparks(o.el);
   $('cnt').textContent='Ваш подарок выбран';$('hint').textContent='';
-  try{localStorage.setItem(KEYD,JSON.stringify({d:today(),g:g,i:items.indexOf(o.el),e:o.p.e,s:o.p.s}))}catch(e){}
+  saveDay(JSON.stringify({d:today(),g:g,i:items.indexOf(o.el),e:o.p.e,s:o.p.s}));
   $('pz').textContent=g.p;$('pv').textContent='действует до '+fmt(new Date(g.u));$('code').textContent=g.c;
   $('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Здравствуйте! Мой подарок на следующий визит: «'+g.p+'», код '+g.c+'. Хочу записаться.');
   $('prize').className='prize show';
