@@ -126,7 +126,7 @@ function cover(cv,n){
   var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#cdb48a');g.addColorStop(.5,'#ecd9b0');g.addColorStop(1,'#b8955a');
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=.22;ctx.fillStyle='#fff';
   for(var i=-H;i<W;i+=14){ctx.beginPath();ctx.moveTo(i,H);ctx.lineTo(i+H,0);ctx.lineTo(i+H+6,0);ctx.lineTo(i+6,H);ctx.fill()}
-  ctx.globalAlpha=1;ctx.fillStyle='#5e4234';ctx.textAlign='center';ctx.font='600 32px 'Cormorant Garamond', serif';ctx.fillText(n,W/2,H/2+10);
+  ctx.globalAlpha=1;ctx.fillStyle='#5e4234';ctx.textAlign='center';ctx.font='600 32px Cormorant Garamond, serif';ctx.fillText(n,W/2,H/2+10);
 }
 items.forEach(function(el,k){
   var cv=el.querySelector('canvas'),ctx=cv.getContext('2d'),down=false,last=null,moves=0,done=false;
