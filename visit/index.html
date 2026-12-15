@@ -133,15 +133,16 @@ items.forEach(function(el,k){
   cv.addEventListener('mousedown',start);window.addEventListener('mousemove',scratch);window.addEventListener('mouseup',end);
   cv.addEventListener('touchstart',start,{passive:false});cv.addEventListener('touchmove',scratch,{passive:false});cv.addEventListener('touchend',end);
 });
+var t2=0;
 function stage2(){
-  stage=2;
+  stage=2;t2=Date.now();
   items.forEach(function(el){if(!opened.some(function(o){return o.el===el}))el.classList.add('locked')});
   opened.forEach(function(o){o.el.classList.add('pick');o.el.addEventListener('click',function(){choose(o)})});
   $('cnt').textContent='Выберите один из трёх подарков';
   $('hint').textContent='Нажмите на тот, который хотите забрать';
 }
 function choose(o){
-  if(stage!==2)return;stage=3;
+  if(stage!==2||Date.now()-t2<900)return;stage=3;
   var g={p:o.p.t,c:mkCode(),u:Date.now()+DAYS*864e5};
   opened.forEach(function(x){x.el.classList.remove('pick');if(x!==o)x.el.classList.add('dim')});
   o.el.classList.add('sel');sparks(o.el);
