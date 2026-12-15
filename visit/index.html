@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Подарок от AIREES на следующий визит</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--mocha:#5e4234;--beige:#f5eee6;--sand:#e8dccd;--gold:#b8955a;--ink:#3a2a22}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -13,13 +13,13 @@ html,body{margin:0;min-height:100%}
 body{font-family:'Jost',system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,#fbf7f2 0%,var(--beige) 55%,var(--sand) 100%);display:flex;flex-direction:column;align-items:center;padding:0 16px 36px;min-height:100vh;overflow-x:hidden}
 header{width:calc(100% + 32px);background:var(--mocha);padding:22px 0 18px;text-align:center}
 header img{height:46px}
-h1{font-family:'Cormorant',serif;font-weight:600;font-size:31px;line-height:1.1;text-align:center;margin:26px 0 8px;color:var(--mocha)}
+h1{font-family:'Cormorant Garamond','Cormorant',serif;font-weight:600;font-size:31px;line-height:1.1;text-align:center;margin:26px 0 8px;color:var(--mocha)}
 .lead{max-width:330px;text-align:center;font-weight:300;font-size:16px;line-height:1.45;margin:0 0 26px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:360px}
 .sc{position:relative;aspect-ratio:1/1.12;border-radius:16px;box-shadow:0 8px 18px rgba(94,66,52,.2);overflow:hidden;background:#fffaf3;user-select:none;-webkit-user-select:none;transition:opacity .4s,transform .3s,box-shadow .3s}
 .sc .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;border:2px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,#fffdf9,#f3e7d6)}
 .sc .in i{font-style:normal;font-size:30px;line-height:1;margin-bottom:6px}
-.sc .in b{font-family:'Cormorant',serif;font-weight:600;font-size:17px;line-height:1.05;color:var(--mocha)}
+.sc .in b{font-family:'Cormorant Garamond','Cormorant',serif;font-weight:600;font-size:17px;line-height:1.05;color:var(--mocha)}
 .sc canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;touch-action:none;cursor:grab}
 .sc.locked{opacity:.3;pointer-events:none}
 .sc.pick{cursor:pointer;box-shadow:0 0 0 3px var(--gold),0 10px 24px rgba(184,149,90,.5);animation:pulse 1.4s ease-in-out infinite}
@@ -32,14 +32,28 @@ h1{font-family:'Cormorant',serif;font-weight:600;font-size:31px;line-height:1.1;
 .prize.show{display:block;animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{from{transform:scale(.6) translateY(-30px);opacity:0}}
 .prize small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-.prize b{display:block;font-family:'Cormorant',serif;font-weight:600;font-size:29px;line-height:1.12;color:var(--mocha)}
+.prize b{display:block;font-family:'Cormorant Garamond','Cormorant',serif;font-weight:600;font-size:29px;line-height:1.12;color:var(--mocha)}
 .prize em{display:block;font-style:normal;font-size:13px;color:#7b6558;margin:10px 0 14px}
-.code{display:inline-block;font-family:'Cormorant',serif;font-weight:600;font-size:26px;letter-spacing:.12em;color:var(--mocha);border:1.5px dashed var(--gold);border-radius:12px;padding:8px 18px;background:#fffaf3}
+.code{display:inline-block;font-family:'Cormorant Garamond','Cormorant',serif;font-weight:600;font-size:26px;letter-spacing:.12em;color:var(--mocha);border:1.5px dashed var(--gold);border-radius:12px;padding:8px 18px;background:#fffaf3}
 .note{font-size:14px;line-height:1.45;font-weight:300;margin:14px 0 16px}
 .btn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--mocha);color:#fff;font:500 16px 'Jost',sans-serif;padding:15px;border-radius:14px;letter-spacing:.02em}
 .fine{font-size:12px;color:#8d7b6f;margin-top:14px;line-height:1.4}
 .spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:9;animation:fly 1.2s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+
+/* премиальная типографика */
+h1{font-weight:500;font-size:36px;letter-spacing:.02em;line-height:1.08;margin-bottom:14px}
+h1:after{content:"";display:block;width:54px;height:1px;background:var(--gold);margin:14px auto 0}
+.lead{font-weight:300;letter-spacing:.03em;line-height:1.6;font-size:15.5px}
+.cnt{font-family:'Jost',sans-serif;font-weight:400;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.hint{font-weight:300;letter-spacing:.04em;font-style:normal}
+.sc .in b{font-weight:600;font-size:18px;letter-spacing:.01em}
+.prize small{font-weight:400;letter-spacing:.3em;font-size:11px}
+.prize b{font-weight:500;font-size:32px;letter-spacing:.01em;font-style:italic}
+.prize em{letter-spacing:.08em;font-weight:300}
+.code{font-weight:600;letter-spacing:.22em;font-size:25px}
+.btn{font-weight:400;font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:17px}
+.note,.fine{font-weight:300;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -112,7 +126,7 @@ function cover(cv,n){
   var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#cdb48a');g.addColorStop(.5,'#ecd9b0');g.addColorStop(1,'#b8955a');
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=.22;ctx.fillStyle='#fff';
   for(var i=-H;i<W;i+=14){ctx.beginPath();ctx.moveTo(i,H);ctx.lineTo(i+H,0);ctx.lineTo(i+H+6,0);ctx.lineTo(i+6,H);ctx.fill()}
-  ctx.globalAlpha=1;ctx.fillStyle='#5e4234';ctx.textAlign='center';ctx.font='600 30px Cormorant, serif';ctx.fillText(n,W/2,H/2+10);
+  ctx.globalAlpha=1;ctx.fillStyle='#5e4234';ctx.textAlign='center';ctx.font='600 32px 'Cormorant Garamond', serif';ctx.fillText(n,W/2,H/2+10);
 }
 items.forEach(function(el,k){
   var cv=el.querySelector('canvas'),ctx=cv.getContext('2d'),down=false,last=null,moves=0,done=false;
