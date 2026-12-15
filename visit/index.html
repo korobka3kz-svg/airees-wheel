@@ -54,6 +54,11 @@ h1:after{content:"";display:block;width:54px;height:1px;background:var(--gold);m
 .code{font-weight:600;letter-spacing:.22em;font-size:25px}
 .btn{font-weight:400;font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:17px}
 .note,.fine{font-weight:300;letter-spacing:.02em}
+.sc .pr{display:block;margin-top:6px;font:400 11px 'Jost',sans-serif;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.sc .pr s{color:#9a8878;text-decoration-thickness:1.5px;margin-right:4px}
+.ppr{margin-top:12px;font:400 15px 'Jost',sans-serif;letter-spacing:.06em;color:#8d7b6f}
+.ppr s{text-decoration-thickness:2px;margin-right:8px;font-size:17px}
+.ppr b{font:600 17px 'Jost',sans-serif!important;font-style:normal!important;letter-spacing:.14em!important;text-transform:uppercase;color:#2f7d4f}
 </style>
 </head>
 <body>
@@ -62,21 +67,21 @@ h1:after{content:"";display:block;width:54px;height:1px;background:var(--gold);m
 <p class="lead">Сотрите любые три карточки. Под ними спрятаны подарки на ваш следующий визит. Из открытых трёх выберите один.</p>
 
 <div class="cards" id="cards">
-  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
-  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
-  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
-  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
-  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
-  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
-  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
-  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
-  <div class="sc"><div class="in"><i></i><b></b></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b><span class="pr"></span></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b><span class="pr"></span></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b><span class="pr"></span></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b><span class="pr"></span></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b><span class="pr"></span></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b><span class="pr"></span></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b><span class="pr"></span></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b><span class="pr"></span></div><canvas></canvas></div>
+  <div class="sc"><div class="in"><i></i><b></b><span class="pr"></span></div><canvas></canvas></div>
 </div>
 <p class="cnt" id="cnt">Открыто 0 из 3</p>
 <p class="hint" id="hint">Сотрите три карточки, а потом выберите один подарок</p>
 
 <div class="prize" id="prize">
-  <small>ваш подарок</small><b id="pz"></b><em id="pv"></em>
+  <small>ваш подарок</small><b id="pz"></b><div class="ppr" id="ppr"></div><em id="pv"></em>
   <div class="code" id="code"></div>
   <p class="note">Покажите этот экран или назовите код администратору при записи на следующий визит. Подарок действует 30 дней.</p>
   <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Забронировать подарок в WhatsApp</a>
@@ -86,18 +91,19 @@ h1:after{content:"";display:block;width:54px;height:1px;background:var(--gold);m
 <script>
 var WHATSAPP = '77777704040';
 var PRIZES = [
-  {t:'Пилинг Green peel в подарок к основной процедуре', s:'Пилинг Green peel', e:'🌿', w:8},
-  {t:'Жёлтый пилинг в подарок к основной процедуре', s:'Жёлтый пилинг', e:'🍋', w:8},
-  {t:'Пилинг от Germaine de Capuccini в подарок к основной процедуре', s:'Пилинг Germaine de Capuccini', e:'💫', w:8},
-  {t:'Уходовый протокол Germaine de Capuccini в подарок к основной процедуре', s:'Уходовый протокол Germaine de Capuccini', e:'🧴', w:8},
-  {t:'Мезотерапия лица в подарок к основной процедуре', s:'Мезотерапия лица', e:'💧', w:6},
-  {t:'PRP плазмалифтинг в подарок к основной процедуре', s:'PRP плазмалифтинг', e:'🩸', w:5},
-  {t:'Ботокс 1 зоны в подарок к основной процедуре', s:'Ботокс 1 зоны', e:'💉', w:3},
-  {t:'Heleo фототерапия в подарок к основной процедуре', s:'Heleo фототерапия', e:'🌟', w:4},
-  {t:'Липолитики в подарок к основной процедуре', s:'Липолитики', e:'🔥', w:5},
-  {t:'Мезотерапия для волос в подарок к основной процедуре', s:'Мезотерапия для волос', e:'💇', w:6}
+  {t:'Пилинг Green peel в подарок к основной процедуре', s:'Пилинг Green peel', p:35000, e:'🌿', w:8},
+  {t:'Жёлтый пилинг в подарок к основной процедуре', s:'Жёлтый пилинг', p:55000, e:'🍋', w:8},
+  {t:'Пилинг от Germaine de Capuccini в подарок к основной процедуре', s:'Пилинг Germaine de Capuccini', p:30000, e:'💫', w:8},
+  {t:'Уходовый протокол Germaine de Capuccini в подарок к основной процедуре', s:'Уходовый протокол Germaine de Capuccini', p:30000, e:'🧴', w:8},
+  {t:'Мезотерапия лица в подарок к основной процедуре', s:'Мезотерапия лица', p:55000, e:'💧', w:6},
+  {t:'PRP плазмалифтинг в подарок к основной процедуре', s:'PRP плазмалифтинг', p:35000, e:'🩸', w:5},
+  {t:'Ботокс 1 зоны в подарок к основной процедуре', s:'Ботокс 1 зоны', p:30000, e:'💉', w:3},
+  {t:'Heleo фототерапия в подарок к основной процедуре', s:'Heleo фототерапия', p:35000, e:'🌟', w:4},
+  {t:'Липолитики в подарок к основной процедуре', s:'Липолитики', p:25000, e:'🔥', w:5},
+  {t:'Мезотерапия для волос в подарок к основной процедуре', s:'Мезотерапия для волос', p:55000, e:'💇', w:6}
 ];
 var WHATSAPP = '77777704040', DAYS = 30;
+function fmtP(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
 function pickFrom(list){var s=0,i;list.forEach(function(p){s+=p.w});var r=Math.random()*s;for(i=0;i<list.length;i++){r-=list[i].w;if(r<0)return list[i]}return list[0]}
 function mkCode(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c='';for(var i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];return 'AIREES-'+c}
 function fmt(d){return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
@@ -139,7 +145,7 @@ items.forEach(function(el,k){
     if(done||stage!==1)return;done=true;
     var left=PRIZES.filter(function(p){return opened.every(function(o){return o.p!==p})});
     var p=pickFrom(left);opened.push({el:el,p:p});
-    el.querySelector('i').textContent=p.e;el.querySelector('b').textContent=p.s;el.querySelector('b').style.fontSize=p.s.length>18?'14px':'';
+    el.querySelector('i').textContent=p.e;el.querySelector('b').textContent=p.s;el.querySelector('b').style.fontSize=p.s.length>18?'14px':'';el.querySelector('.pr').innerHTML='<s>'+fmtP(p.p)+'</s> бесплатно';
     cv.style.transition='opacity .4s';cv.style.opacity=0;setTimeout(function(){cv.style.display='none'},420);
     sparks(el);$('cnt').textContent='Открыто '+opened.length+' из 3';
     if(opened.length===3)stage2();
@@ -196,7 +202,7 @@ function choose(o){
   o.el.classList.add('sel');sparks(o.el);
   $('cnt').textContent='Ваш подарок выбран';$('hint').textContent='';
   saveDay(JSON.stringify({d:today(),g:g,i:items.indexOf(o.el),e:o.p.e,s:o.p.s}));
-  $('pz').textContent=g.p;$('pv').textContent='действует до '+fmt(new Date(g.u));$('code').textContent=g.c;
+  $('pz').textContent=g.p;$('ppr').innerHTML='<s>'+fmtP(o.p.p)+'</s><b>Бесплатно</b>';$('pv').textContent='действует до '+fmt(new Date(g.u));$('code').textContent=g.c;
   $('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Здравствуйте! Мой подарок на следующий визит: «'+g.p+'», код '+g.c+'. Хочу записаться.');
   $('prize').className='prize show';
   setTimeout(function(){$('prize').scrollIntoView({behavior:'smooth',block:'center'})},350);
